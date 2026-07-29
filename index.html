@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manual interactivo de Lenguaje DAX con ejercicios guiados, datasets descargables y evaluación final.">
+  <title>Laboratorio DAX | Manual interactivo</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">D<span>AX</span></span>
+        <div>
+          <strong>Laboratorio DAX</strong>
+          <small>De datos a decisiones</small>
+        </div>
+      </div>
+
+      <div class="progress-card" aria-label="Progreso del curso">
+        <div class="progress-meta">
+          <span>Tu avance</span>
+          <strong id="progressText">0%</strong>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <span id="progressBar"></span>
+        </div>
+        <small id="progressDetail">0 de 12 lecciones</small>
+      </div>
+
+      <nav class="course-nav" id="courseNav">
+        <button class="nav-item is-active" data-page="inicio">
+          <span class="nav-icon">⌂</span><span>Inicio</span>
+        </button>
+        <button class="nav-item" data-page="laboratorio">
+          <span class="nav-icon">↓</span><span>Preparar laboratorio</span>
+        </button>
+
+        <p class="nav-label">Unidad 1</p>
+        <button class="nav-item" data-page="unidad-1">
+          <span class="unit-dot">1</span><span>Fundamentos de DAX</span>
+          <span class="unit-count" id="count-u1">0/4</span>
+        </button>
+
+        <p class="nav-label">Unidad 2</p>
+        <button class="nav-item" data-page="unidad-2">
+          <span class="unit-dot">2</span><span>Contexto y filtrado</span>
+          <span class="unit-count" id="count-u2">0/3</span>
+        </button>
+
+        <p class="nav-label">Unidad 3</p>
+        <button class="nav-item" data-page="unidad-3">
+          <span class="unit-dot">3</span><span>Inteligencia de tiempo</span>
+          <span class="unit-count" id="count-u3">0/3</span>
+        </button>
+
+        <p class="nav-label">Unidad 4</p>
+        <button class="nav-item" data-page="unidad-4">
+          <span class="unit-dot">4</span><span>Optimización y práctica</span>
+          <span class="unit-count" id="count-u4">0/3</span>
+        </button>
+
+        <button class="nav-item nav-evaluation" data-page="evaluacion">
+          <span class="nav-icon">✓</span><span>Evaluación final</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="text-button" id="resetProgress">Reiniciar progreso</button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">☰</button>
+        <div class="breadcrumb" id="breadcrumb">Inicio</div>
+        <div class="top-actions">
+          <button class="search-button" id="searchButton" aria-label="Buscar en el manual">
+            <span aria-hidden="true">⌕</span><span>Buscar</span><kbd>Ctrl K</kbd>
+          </button>
+          <button class="icon-button" id="themeButton" aria-label="Cambiar tema">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="contenido" tabindex="-1">
+        <section class="page is-active" data-page-panel="inicio">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">Continuación práctica de Power BI</p>
+              <h1>Aprende DAX<br><span>pensando en contexto.</span></h1>
+              <p class="hero-lead">Construye indicadores que reaccionan a filtros, comparan periodos y explican qué está pasando en el negocio. Aquí cada fórmula termina en una visual y una decisión.</p>
+              <div class="hero-actions">
+                <button class="primary-button" data-go="laboratorio">Preparar los datos <span>→</span></button>
+                <button class="secondary-button" data-go="unidad-1">Comenzar unidad 1</button>
+              </div>
+              <ul class="hero-facts" aria-label="Características del curso">
+                <li><strong>13</strong><span>lecciones prácticas</span></li>
+                <li><strong>4</strong><span>datasets relacionados</span></li>
+                <li><strong>1</strong><span>caso de negocio</span></li>
+              </ul>
+            </div>
+
+            <div class="formula-workbench" aria-label="Demostración del flujo de una medida DAX">
+              <div class="workbench-header">
+                <span>Medida en ejecución</span>
+                <span class="status-light">Contexto activo</span>
+              </div>
+              <div class="formula-line">
+                <span class="line-no">01</span><code><b>Ventas Netas</b> =</code>
+              </div>
+              <div class="formula-line">
+                <span class="line-no">02</span><code><em>SUMX</em>(Ventas,</code>
+              </div>
+              <div class="formula-line">
+                <span class="line-no">03</span><code>Ventas[Cantidad] *</code>
+              </div>
+              <div class="formula-line">
+                <span class="line-no">04</span><code>Ventas[PrecioUnitario] *</code>
+              </div>
+              <div class="formula-line">
+                <span class="line-no">05</span><code>(1 - Ventas[Descuento]))</code>
+              </div>
+              <div class="pipeline">
+                <button class="pipeline-step is-active" data-pipeline="filtro">
+                  <small>Entrada</small><strong>Filtros</strong>
+                </button>
+                <span>→</span>
+                <button class="pipeline-step" data-pipeline="calculo">
+                  <small>Motor</small><strong>SUMX</strong>
+                </button>
+                <span>→</span>
+                <button class="pipeline-step" data-pipeline="resultado">
+                  <small>Salida</small><strong id="pipelineValue">Occidente</strong>
+                </button>
+              </div>
+              <p class="pipeline-note" id="pipelineNote">El filtro “Occidente” decide qué filas participan antes de ejecutar la fórmula.</p>
+            </div>
+          </div>
+
+          <div class="content-wrap">
+            <section class="route-section" aria-labelledby="ruta-title">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Ruta de aprendizaje</p>
+                  <h2 id="ruta-title">Cuatro estaciones, una sola historia</h2>
+                </div>
+                <p>Trabajarás con una empresa de tecnología que necesita entender sus ventas de 2024 y 2025.</p>
+              </div>
+              <div class="route-grid">
+                <button class="route-card" data-go="unidad-1">
+                  <span class="route-number">01</span>
+                  <span class="route-icon">ƒx</span>
+                  <strong>Fundamentos</strong>
+                  <small>Escribe medidas claras y reutilizables.</small>
+                  <span class="route-link">Explorar unidad →</span>
+                </button>
+                <button class="route-card" data-go="unidad-2">
+                  <span class="route-number">02</span>
+                  <span class="route-icon">⏷</span>
+                  <strong>Contexto</strong>
+                  <small>Controla qué datos entran al cálculo.</small>
+                  <span class="route-link">Explorar unidad →</span>
+                </button>
+                <button class="route-card" data-go="unidad-3">
+                  <span class="route-number">03</span>
+                  <span class="route-icon">↻</span>
+                  <strong>Tiempo</strong>
+                  <small>Compara, acumula y detecta tendencias.</small>
+                  <span class="route-link">Explorar unidad →</span>
+                </button>
+                <button class="route-card" data-go="unidad-4">
+                  <span class="route-number">04</span>
+                  <span class="route-icon">⚡</span>
+                  <strong>Optimización</strong>
+                  <small>Construye soluciones listas para negocio.</small>
+                  <span class="route-link">Explorar unidad →</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="how-section">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Método del manual</p>
+                  <h2>Aprender haciendo, no memorizando</h2>
+                </div>
+              </div>
+              <div class="method-grid">
+                <div><span>1</span><strong>Comprende</strong><p>Primero descubre qué problema resuelve la fórmula.</p></div>
+                <div><span>2</span><strong>Construye</strong><p>Sigue los pasos en Power BI con el dataset del curso.</p></div>
+                <div><span>3</span><strong>Comprueba</strong><p>Contrasta tu visual con el resultado esperado.</p></div>
+                <div><span>4</span><strong>Aplica</strong><p>Conecta el cálculo con una decisión del negocio.</p></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page-panel="laboratorio">
+          <div class="page-banner">
+            <p class="eyebrow">Punto de partida</p>
+            <h1>Prepara tu laboratorio</h1>
+            <p>Descarga los datos, crea el modelo y deja Power BI listo para practicar todas las lecciones.</p>
+          </div>
+          <div class="content-wrap lesson-layout">
+            <div class="lesson-main">
+              <section class="content-card">
+                <div class="card-heading">
+                  <span class="step-badge">Paso 1</span>
+                  <div><h2>Descarga los archivos</h2><p>Son datos ficticios y seguros para practicar.</p></div>
+                </div>
+                <div class="download-grid">
+                  <a class="download-card" href="datasets/ventas.csv" download>
+                    <span class="file-icon">CSV</span><span><strong>Ventas</strong><small>48 operaciones · 2024–2025</small></span><span>↓</span>
+                  </a>
+                  <a class="download-card" href="datasets/productos.csv" download>
+                    <span class="file-icon">CSV</span><span><strong>Productos</strong><small>8 productos · costos y categorías</small></span><span>↓</span>
+                  </a>
+                  <a class="download-card" href="datasets/clientes.csv" download>
+                    <span class="file-icon">CSV</span><span><strong>Clientes</strong><small>8 clientes · segmentos y regiones</small></span><span>↓</span>
+                  </a>
+                  <a class="download-card" href="datasets/metas_mensuales.csv" download>
+                    <span class="file-icon">CSV</span><span><strong>Metas mensuales</strong><small>24 objetivos comerciales</small></span><span>↓</span>
+                  </a>
+                </div>
+              </section>
+
+              <section class="content-card">
+                <div class="card-heading">
+                  <span class="step-badge">Paso 2</span>
+                  <div><h2>Importa y revisa</h2><p>Convierte los archivos en tablas del modelo.</p></div>
+                </div>
+                <ol class="instruction-list">
+                  <li><span>01</span><div>En Power BI Desktop selecciona <strong>Inicio → Obtener datos → Texto/CSV</strong>.</div></li>
+                  <li><span>02</span><div>Importa los cuatro archivos y elige <strong>Transformar datos</strong>.</div></li>
+                  <li><span>03</span><div>Comprueba los tipos: <strong>Fecha</strong> como fecha; <strong>Cantidad</strong> como entero; precios, descuentos y metas como decimal.</div></li>
+                  <li><span>04</span><div>Selecciona <strong>Cerrar y aplicar</strong>. Debes ver cuatro tablas en el panel Datos.</div></li>
+                </ol>
+                <div class="tip-box"><strong>Control rápido</strong><p>La tabla Ventas debe mostrar 48 filas. Si aparece una sola columna, cambia el delimitador a coma en Power Query.</p></div>
+              </section>
+
+              <section class="content-card">
+                <div class="card-heading">
+                  <span class="step-badge">Paso 3</span>
+                  <div><h2>Construye el modelo</h2><p>Las relaciones hacen posible que los filtros viajen.</p></div>
+                </div>
+                <div class="model-diagram" role="img" aria-label="Modelo de datos con Ventas al centro">
+                  <div class="model-table"><strong>Productos</strong><span>ProductoID <b>1</b></span></div>
+                  <span class="model-line">→</span>
+                  <div class="model-table model-fact"><strong>Ventas</strong><span>ProductoID <b>*</b></span><span>ClienteID <b>*</b></span><span>Fecha <b>*</b></span></div>
+                  <span class="model-line reverse">←</span>
+                  <div class="model-stack">
+                    <div class="model-table"><strong>Clientes</strong><span>ClienteID <b>1</b></span></div>
+                    <div class="model-table"><strong>Calendario</strong><span>Date <b>1</b></span></div>
+                  </div>
+                </div>
+                <ol class="instruction-list compact">
+                  <li><span>01</span><div>Ve a <strong>Vista de modelo</strong> y relaciona Productos[ProductoID] con Ventas[ProductoID].</div></li>
+                  <li><span>02</span><div>Relaciona Clientes[ClienteID] con Ventas[ClienteID]. Usa cardinalidad uno a varios y dirección simple.</div></li>
+                  <li><span>03</span><div>La tabla Calendario se creará en la unidad 3. Por ahora, guarda el archivo como <strong>Laboratorio DAX.pbix</strong>.</div></li>
+                </ol>
+              </section>
+
+              <div class="page-continue">
+                <div><small>Siguiente estación</small><strong>Unidad 1 · Fundamentos de DAX</strong></div>
+                <button class="primary-button" data-go="unidad-1">Comenzar <span>→</span></button>
+              </div>
+            </div>
+            <aside class="lesson-aside">
+              <div class="aside-card sticky">
+                <p class="eyebrow">Lista de control</p>
+                <label><input type="checkbox" class="lab-check"> Descargué los 4 CSV</label>
+                <label><input type="checkbox" class="lab-check"> Importé 4 tablas</label>
+                <label><input type="checkbox" class="lab-check"> Revisé tipos de datos</label>
+                <label><input type="checkbox" class="lab-check"> Creé 2 relaciones</label>
+                <div class="readiness" id="readiness">Laboratorio: 0% listo</div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" data-page-panel="unidad-1">
+          <div class="unit-banner unit-one">
+            <div><p class="eyebrow">Unidad 1 · 4 lecciones</p><h1>Fundamentos de DAX</h1><p>Aprende a expresar preguntas de negocio mediante fórmulas claras, dinámicas y reutilizables.</p></div>
+            <div class="unit-glyph" aria-hidden="true">ƒx</div>
+          </div>
+          <div class="content-wrap lessons">
+            <article class="lesson" id="leccion-1-1" data-lesson="u1l1" data-title="Introducción a DAX">
+              <header class="lesson-header">
+                <div><span class="lesson-number">1.1</span><p class="eyebrow">Conceptos, sintaxis y operadores</p><h2>Habla el idioma del modelo</h2></div>
+                <button class="complete-button" data-complete="u1l1"><span>○</span> Marcar completada</button>
+              </header>
+              <p class="lesson-intro">DAX convierte una pregunta —“¿cuánto vendimos?”— en una expresión que Power BI recalcula para cada filtro del informe. No modifica el origen: interpreta el modelo.</p>
+              <div class="concept-strip">
+                <div><small>Nombre</small><strong>Ventas Brutas</strong></div><span>=</span>
+                <div><small>Función</small><strong>SUMX</strong></div><span>(</span>
+                <div><small>Tabla</small><strong>Ventas</strong></div><span>,</span>
+                <div><small>Expresión</small><strong>Cantidad × Precio</strong></div><span>)</span>
+              </div>
+              <div class="two-columns">
+                <section class="explanation">
+                  <h3>Lo esencial</h3>
+                  <ul class="check-list">
+                    <li>Las medidas se escriben como <code>Nombre = expresión</code>.</li>
+                    <li>Las columnas se indican entre corchetes: <code>Ventas[Cantidad]</code>.</li>
+                    <li>Usarás operadores aritméticos, comparativos y lógicos.</li>
+                  </ul>
+                </section>
+                <section class="application-box">
+                  <span>Aplicación</span>
+                  <h3>Tarjeta de ventas</h3>
+                  <p>Un gerente puede ver el total y filtrarlo por región, producto o canal sin cambiar la medida.</p>
+                </section>
+              </div>
+              <section class="practice-box">
+                <div class="practice-title"><span>Práctica guiada</span><h3>Crea tu primera medida</h3></div>
+                <ol class="instruction-list compact">
+                  <li><span>01</span><div>Selecciona la tabla <strong>Ventas</strong> y pulsa <strong>Nueva medida</strong>.</div></li>
+                  <li><span>02</span><div>Escribe la fórmula y presiona Enter.</div></li>
+                  <li><span>03</span><div>Agrega una visual de tarjeta y arrastra la medida.</div></li>
+                </ol>
+                <div class="code-block">
+                  <div class="code-toolbar"><span>Medida DAX</span><button class="copy-button" data-copy="code-1">Copiar</button></div>
+                  <pre id="code-1"><code>Unidades Vendidas = SUM(Ventas[Cantidad])</code></pre>
+                </div>
+                <div class="result-row"><strong>Comprueba</strong><span>La tarjeta debe mostrar <b>953 unidades</b>.</span></div>
+                <div class="challenge"><strong>Tu turno</strong><p>Crea <code>Precio Promedio = AVERAGE(Ventas[PrecioUnitario])</code> y dale formato de moneda.</p></div>
+              </section>
+            </article>
+
+            <article class="lesson" id="leccion-1-2" data-lesson="u1l2" data-title="Medidas vs. columnas calculadas">
+              <header class="lesson-header">
+                <div><span class="lesson-number">1.2</span><p class="eyebrow">Repaso aplicado</p><h2>Elige el cálculo correcto</h2></div>
+                <button class="complete-button" data-complete="u1l2"><span>○</span> Marcar completada</button>
+              </header>
+              <p class="lesson-intro">Una columna calcula fila por fila y se almacena en el modelo. Una medida se calcula al mostrarla y cambia con los filtros. La elección afecta claridad, tamaño y flexibilidad.</p>
+              <div class="comparison-table">
+                <div class="comparison-head"><span></span><strong>Columna calculada</strong><strong>Medida</strong></div>
+                <div><span>Se calcula</span><p>Al actualizar datos</p><p>Al interactuar con el informe</p></div>
+                <div><span>Se guarda</span><p>Sí, ocupa memoria</p><p>No, solo la definición</p></div>
+                <div><span>Úsala para</span><p>Clasificar, segmentar, relacionar</p><p>Totales, indicadores, porcentajes</p></div>
+              </div>
+              <section class="practice-box">
+                <div class="practice-title"><span>Práctica comparativa</span><h3>Construye ambos tipos</h3></div>
+                <ol class="instruction-list compact">
+                  <li><span>01</span><div>En Ventas, crea una <strong>nueva columna</strong> para clasificar el descuento de cada operación.</div></li>
+                  <li><span>02</span><div>Crea una <strong>nueva medida</strong> para sumar los importes visibles.</div></li>
+                  <li><span>03</span><div>Arma una matriz con Canal, Nivel descuento y Ventas Netas. Prueba un filtro de Región.</div></li>
+                </ol>
+                <div class="code-pair">
+                  <div class="code-block">
+                    <div class="code-toolbar"><span>Columna calculada</span><button class="copy-button" data-copy="code-2a">Copiar</button></div>
+                    <pre id="code-2a"><code>Nivel descuento =
+IF(Ventas[Descuento] &gt;= 0.08, "Alto", "Estándar")</code></pre>
+                  </div>
+                  <div class="code-block">
+                    <div class="code-toolbar"><span>Medida</span><button class="copy-button" data-copy="code-2b">Copiar</button></div>
+                    <pre id="code-2b"><code>Ventas Netas =
+SUMX(
+    Ventas,
+    Ventas[Cantidad] * Ventas[PrecioUnitario]
+        * (1 - Ventas[Descuento])
+)</code></pre>
+                  </div>
+                </div>
+                <div class="result-row"><strong>Observa</strong><span>La categoría de cada fila permanece; el total cambia al filtrar.</span></div>
+                <div class="application-box inline"><span>Aplicación</span><p>Segmenta operaciones por nivel de descuento y mide cuánto dinero aporta cada grupo.</p></div>
+              </section>
+            </article>
+
+            <article class="lesson" id="leccion-1-3" data-lesson="u1l3" data-title="Agregaciones e iteradores">
+              <header class="lesson-header">
+                <div><span class="lesson-number">1.3</span><p class="eyebrow">SUM, SUMX y AVERAGEX</p><h2>Resume o recorre: tú decides</h2></div>
+                <button class="complete-button" data-complete="u1l3"><span>○</span> Marcar completada</button>
+              </header>
+              <p class="lesson-intro"><code>SUM</code> agrega una columna existente. Los iteradores con “X” recorren una tabla, evalúan una expresión por fila y después agregan los resultados.</p>
+              <div class="iterator-demo">
+                <div><small>Fila 1</small><span>3 × 780 × 95%</span><strong>2.223</strong></div>
+                <div><small>Fila 2</small><span>8 × 210 × 100%</span><strong>1.680</strong></div>
+                <div><small>…</small><span>SUMX recorre las 48 filas</span><strong>+</strong></div>
+                <div class="iterator-total"><small>Resultado</small><span>Suma de importes calculados</span><strong>159.695,22</strong></div>
+              </div>
+              <section class="practice-box">
+                <div class="practice-title"><span>Práctica guiada</span><h3>Mide venta y ticket promedio</h3></div>
+                <ol class="instruction-list compact">
+                  <li><span>01</span><div>Usa <strong>SUMX</strong> cuando el importe no existe como columna y debe calcularse por operación.</div></li>
+                  <li><span>02</span><div>Usa <strong>AVERAGEX</strong> para promediar esos importes calculados.</div></li>
+                  <li><span>03</span><div>Agrega ambas medidas a tarjetas y filtra por Canal.</div></li>
+                </ol>
+                <div class="code-block">
+                  <div class="code-toolbar"><span>Medidas DAX</span><button class="copy-button" data-copy="code-3">Copiar</button></div>
+                  <pre id="code-3"><code>Ventas Brutas =
+SUMX(Ventas, Ventas[Cantidad] * Ventas[PrecioUnitario])
+
+Ticket Promedio =
+AVERAGEX(
+    Ventas,
+    Ventas[Cantidad] * Ventas[PrecioUnitario]
+        * (1 - Ventas[Descuento])
+)</code></pre>
+                </div>
+                <div class="result-row"><strong>Pregunta</strong><span>¿Qué canal tiene menos operaciones, pero un ticket promedio mayor?</span></div>
+                <div class="application-box inline"><span>Aplicación</span><p>Compara volumen y valor: vender más operaciones no siempre significa generar más ingreso.</p></div>
+              </section>
+            </article>
+
+            <article class="lesson" id="leccion-1-4" data-lesson="u1l4" data-title="Uso de variables">
+              <header class="lesson-header">
+                <div><span class="lesson-number">1.4</span><p class="eyebrow">VAR y RETURN</p><h2>Divide una fórmula compleja en ideas simples</h2></div>
+                <button class="complete-button" data-complete="u1l4"><span>○</span> Marcar completada</button>
+              </header>
+              <p class="lesson-intro">Las variables guardan resultados temporales dentro de una medida. Evitan repetir cálculos, permiten usar nombres comprensibles y facilitan encontrar errores.</p>
+              <div class="variable-flow">
+                <div><small>VAR</small><strong>Venta</strong><span>calcula ingreso</span></div>
+                <div><small>VAR</small><strong>Costo</strong><span>calcula inversión</span></div>
+                <div><small>RETURN</small><strong>Venta − Costo</strong><span>devuelve margen</span></div>
+              </div>
+              <section class="practice-box">
+                <div class="practice-title"><span>Práctica guiada</span><h3>Calcula el margen con variables</h3></div>
+                <ol class="instruction-list compact">
+                  <li><span>01</span><div>Crea primero la medida <strong>Costo Total</strong> usando el costo relacionado del producto.</div></li>
+                  <li><span>02</span><div>Crea <strong>Margen %</strong> y guarda Ventas y Costo en variables.</div></li>
+                  <li><span>03</span><div>Usa DIVIDE para evitar errores cuando la venta sea cero.</div></li>
+                </ol>
+                <div class="code-block">
+                  <div class="code-toolbar"><span>Medidas DAX</span><button class="copy-button" data-copy="code-4">Copiar</button></div>
+                  <pre id="code-4"><code>Costo Total =
+SUMX(
+    Ventas,
+    Ventas[Cantidad] * RELATED(Productos[CostoUnitario])
+)
+
+Margen % =
+VAR Venta = [Ventas Netas]
+VAR Costo = [Costo Total]
+VAR Margen = Venta - Costo
+RETURN
+    DIVIDE(Margen, Venta, 0)</code></pre>
+                </div>
+                <div class="result-row"><strong>Comprueba</strong><span>Da formato de porcentaje y analiza el margen por Categoría.</span></div>
+                <div class="challenge"><strong>Tu turno</strong><p>Agrega una variable <code>Objetivo = 0.25</code> y devuelve “Cumple” cuando el margen alcance 25%.</p></div>
+              </section>
+            </article>
+
+            <div class="page-continue">
+              <div><small>Has cerrado los fundamentos</small><strong>Siguiente: contexto y filtrado</strong></div>
+              <button class="primary-button" data-go="unidad-2">Ir a unidad 2 <span>→</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page-panel="unidad-2">
+          <div class="unit-banner unit-two">
+            <div><p class="eyebrow">Unidad 2 · 3 lecciones</p><h1>Contexto y filtrado</h1><p>Descubre por qué una misma medida produce respuestas distintas en cada celda de una visual.</p></div>
+            <div class="unit-glyph" aria-hidden="true">⏷</div>
+          </div>
+          <div class="content-wrap lessons">
+            <article class="lesson" id="leccion-2-1" data-lesson="u2l1" data-title="Contexto de fila y filtro">
+              <header class="lesson-header">
+                <div><span class="lesson-number">2.1</span><p class="eyebrow">La clave de DAX</p><h2>Entiende qué datos ve la fórmula</h2></div>
+                <button class="complete-button" data-complete="u2l1"><span>○</span> Marcar completada</button>
+              </header>
+              <p class="lesson-intro">El contexto de fila identifica la fila actual durante un recorrido. El contexto de filtro reduce el conjunto de datos por visuales, segmentadores y relaciones.</p>
+              <div class="context-stage">
+                <div class="filter-chip">Región: Occidente</div>
+                <div class="filter-chip">Año: 2025</div>
+                <span class="context-arrow">↓ contexto de filtro ↓</span>
+                <div class="context-table">
+                  <span><b>Fila actual</b> P006 · 10 × 980</span>
+                  <span>P001 · 56 × 28</span>
+                  <span>P002 · 49 × 52</span>
+                </div>
+              </div>
+              <section class="practice-box">
+                <div class="practice-title"><span>Experimento</span><h3>Observa cómo cambia una medida</h3></div>
+                <ol class="instruction-list compact">
+                  <li><span>01</span><div>Crea una matriz con <strong>Región</strong> en filas y <strong>Canal</strong> en columnas.</div></li>
+                  <li><span>02</span><div>Agrega <strong>Ventas Netas</strong> como valor. Cada celda crea su propio contexto.</div></li>
+                  <li><span>03</span><div>Agrega un segmentador con Año cuando dispongas de la tabla Calendario.</div></li>
+                </ol>
+                <div class="code-block">
+                  <div class="code-toolbar"><span>Medida de diagnóstico</span><button class="copy-button" data-copy="code-5">Copiar</button></div>
+                  <pre id="code-5"><code>Contexto visible =
+"Clientes: " &amp; DISTINCTCOUNT(Ventas[ClienteID])
+&amp; " | Operaciones: " &amp; COUNTROWS(Ventas)</code></pre>
+                </div>
+                <div class="result-row"><strong>Observa</strong><span>El texto cambia en cada celda porque el conjunto visible de Ventas es diferente.</span></div>
+                <div class="application-box inline"><span>Aplicación</span><p>Una sola medida responde a todas las combinaciones de región y canal sin crear fórmulas adicionales.</p></div>
+              </section>
+            </article>
+
+            <article class="lesson" id="leccion-2-2" data-lesson="u2l2" data-title="CALCULATE y modificadores">
+              <header class="lesson-header">
+                <div><span class="lesson-number">2.2</span><p class="eyebrow">CALCULATE</p><h2>Cambia las reglas antes de calcular</h2></div>
+                <button class="complete-button" data-complete="u2l2"><span>○</span> Marcar completada</button>
+              </header>
+              <p class="lesson-intro"><code>CALCULATE</code> evalúa una expresión bajo un contexto de filtro modificado. Puede agregar, reemplazar o conservar filtros y es el centro de muchos indicadores avanzados.</p>
+              <div class="calculate-machine">
+                <div><small>Contexto actual</small><strong>Todas las ventas</strong></div>
+                <span>+</span>
+                <div class="machine-core"><small>CALCULATE agrega</small><strong>Canal = “Online”</strong></div>
+                <span>→</span>
+                <div><small>Resultado</small><strong>Solo venta online</strong></div>
+              </div>
+              <section class="practice-box">
+                <div class="practice-title"><span>Práctica guiada</span><h3>Mide el peso del canal online</h3></div>
+                <ol class="instruction-list compact">
+                  <li><span>01</span><div>Calcula ventas online agregando un filtro dentro de CALCULATE.</div></li>
+                  <li><span>02</span><div>Calcula el total ignorando únicamente el filtro de Canal.</div></li>
+                  <li><span>03</span><div>Divide ambos valores y muestra el indicador como porcentaje.</div></li>
+                </ol>
+                <div class="code-block">
+                  <div class="code-toolbar"><span>Medidas DAX</span><button class="copy-button" data-copy="code-6">Copiar</button></div>
+                  <pre id="code-6"><code>Ventas Online =
+CALCULATE(
+    [Ventas Netas],
+    Ventas[Canal] = "Online"
+)
+
+Participación Online % =
+VAR VentaOnline = [Ventas Online]
+VAR VentaTodosCanales =
+    CALCULATE([Ventas Netas], REMOVEFILTERS(Ventas[Canal]))
+RETURN
+    DIVIDE(VentaOnline, VentaTodosCanales, 0)</code></pre>
+                </div>
+                <div class="result-row"><strong>Prueba</strong><span>Coloca Canal en una tabla: el denominador se mantiene, pero los demás filtros siguen activos.</span></div>
+                <div class="challenge"><strong>Tu turno</strong><p>Crea una medida equivalente para el canal “Directo” y compara su participación por región.</p></div>
+              </section>
+            </article>
+
+            <article class="lesson" id="leccion-2-3" data-lesson="u2l3" data-title="Relaciones y filtrado">
+              <header class="lesson-header">
+                <div><span class="lesson-number">2.3</span><p class="eyebrow">RELATED, FILTER, ALL y ALLEXCEPT</p><h2>Conecta, selecciona y libera filtros</h2></div>
+                <button class="complete-button" data-complete="u2l3"><span>○</span> Marcar completada</button>
+              </header>
+              <p class="lesson-intro">Estas funciones permiten traer un valor relacionado, construir filtros con condiciones y decidir qué filtros conservar. Juntas resuelven rankings, porcentajes y segmentos avanzados.</p>
+              <div class="function-cards">
+                <div><code>RELATED</code><p>Trae un valor desde el lado “uno”.</p></div>
+                <div><code>FILTER</code><p>Devuelve filas que cumplen una condición.</p></div>
+                <div><code>ALL</code><p>Retira filtros de tabla o columna.</p></div>
+                <div><code>ALLEXCEPT</code><p>Retira todo salvo filtros elegidos.</p></div>
+              </div>
+              <section class="practice-box">
+                <div class="practice-title"><span>Práctica integrada</span><h3>Analiza productos de alto valor</h3></div>
+                <ol class="instruction-list compact">
+                  <li><span>01</span><div>Crea una medida que filtre Productos con precio mayor o igual a 300.</div></li>
+                  <li><span>02</span><div>Calcula el porcentaje de cada categoría sobre el total de categorías.</div></li>
+                  <li><span>03</span><div>Usa una tabla con Categoría, Ventas de alto valor y Participación.</div></li>
+                </ol>
+                <div class="code-block">
+                  <div class="code-toolbar"><span>Medidas DAX</span><button class="copy-button" data-copy="code-7">Copiar</button></div>
+                  <pre id="code-7"><code>Ventas Alto Valor =
+CALCULATE(
+    [Ventas Netas],
+    FILTER(
+        Productos,
+        Productos[PrecioUnitario] &gt;= 300
+    )
+)
+
+Participación Categoría % =
+DIVIDE(
+    [Ventas Netas],
+    CALCULATE([Ventas Netas], ALL(Productos[Categoria])),
+    0
+)</code></pre>
+                </div>
+                <div class="result-row"><strong>Interpreta</strong><span>ALL libera Categoría, pero conserva filtros como Región, Canal o Fecha.</span></div>
+                <div class="application-box inline"><span>Aplicación</span><p>Identifica categorías que dominan la facturación dentro de cada mercado, sin perder los demás filtros del análisis.</p></div>
+              </section>
+            </article>
+
+            <div class="page-continue">
+              <div><small>Ya controlas los filtros</small><strong>Siguiente: inteligencia de tiempo</strong></div>
+              <button class="primary-button" data-go="unidad-3">Ir a unidad 3 <span>→</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page-panel="unidad-3">
+          <div class="unit-banner unit-three">
+            <div><p class="eyebrow">Unidad 3 · 3 lecciones</p><h1>Inteligencia de tiempo</h1><p>Haz que el calendario revele acumulados, variaciones y patrones que una cifra aislada no puede mostrar.</p></div>
+            <div class="unit-glyph" aria-hidden="true">↻</div>
+          </div>
+          <div class="content-wrap lessons">
+            <article class="lesson" id="leccion-3-1" data-lesson="u3l1" data-title="Tabla de fechas">
+              <header class="lesson-header">
+                <div><span class="lesson-number">3.1</span><p class="eyebrow">Base del análisis temporal</p><h2>Construye un calendario confiable</h2></div>
+                <button class="complete-button" data-complete="u3l1"><span>○</span> Marcar completada</button>
+              </header>
+              <p class="lesson-intro">Una tabla de fechas continua permite navegar por año, trimestre y mes sin huecos. Debe tener una fila por día, valores únicos y una relación activa con Ventas.</p>
+              <div class="calendar-anatomy">
+                <span><small>Date</small><b>01/01/2024</b></span>
+                <span><small>Año</small><b>2024</b></span>
+                <span><small>Mes</small><b>enero</b></span>
+                <span><small>N.º mes</small><b>1</b></span>
+                <span><small>Inicio mes</small><b>01/01/2024</b></span>
+              </div>
+              <section class="practice-box">
+                <div class="practice-title"><span>Práctica guiada</span><h3>Crea y configura Calendario</h3></div>
+                <ol class="instruction-list compact">
+                  <li><span>01</span><div>En <strong>Modelado → Nueva tabla</strong>, crea el rango continuo con CALENDAR.</div></li>
+                  <li><span>02</span><div>Agrega columnas para Año, Mes, Número de mes e Inicio de mes.</div></li>
+                  <li><span>03</span><div>Ordena Mes por Número de mes y marca Calendario como tabla de fechas.</div></li>
+                  <li><span>04</span><div>Relaciona Calendario[Date] con Ventas[Fecha]. Relaciona InicioMes con Metas_mensuales[Mes].</div></li>
+                </ol>
+                <div class="code-block">
+                  <div class="code-toolbar"><span>Tabla y columnas DAX</span><button class="copy-button" data-copy="code-8">Copiar</button></div>
+                  <pre id="code-8"><code>Calendario =
+ADDCOLUMNS(
+    CALENDAR(DATE(2024, 1, 1), DATE(2025, 12, 31)),
+    "Año", YEAR([Date]),
+    "NumeroMes", MONTH([Date]),
+    "Mes", FORMAT([Date], "mmmm"),
+    "AñoMes", FORMAT([Date], "YYYY-MM"),
+    "InicioMes", DATE(YEAR([Date]), MONTH([Date]), 1)
+)</code></pre>
+                </div>
+                <div class="result-row"><strong>Control</strong><span>Calendario debe contener 731 filas y no tener fechas repetidas.</span></div>
+                <div class="application-box inline"><span>Aplicación</span><p>Un calendario correcto evita meses desordenados y comparaciones temporales incompletas.</p></div>
+              </section>
+            </article>
+
+            <article class="lesson" id="leccion-3-2" data-lesson="u3l2" data-title="Funciones DAX de tiempo">
+              <header class="lesson-header">
+                <div><span class="lesson-number">3.2</span><p class="eyebrow">TOTALYTD, SAMEPERIODLASTYEAR y DATEADD</p><h2>Compara el presente con su historia</h2></div>
+                <button class="complete-button" data-complete="u3l2"><span>○</span> Marcar completada</button>
+              </header>
+              <p class="lesson-intro">Las funciones de tiempo desplazan o amplían el periodo visible. Así puedes responder cuánto llevamos acumulado, qué ocurrió hace un año o cómo cambió el último mes.</p>
+              <div class="timeline-demo">
+                <div><small>2024</small><span class="bar" style="--size:65%"></span><strong>Anterior</strong></div>
+                <div><small>2025</small><span class="bar current" style="--size:88%"></span><strong>Actual</strong></div>
+                <span class="timeline-bracket">SAMEPERIODLASTYEAR compara ventanas equivalentes</span>
+              </div>
+              <section class="practice-box">
+                <div class="practice-title"><span>Práctica guiada</span><h3>Crea un panel interanual</h3></div>
+                <ol class="instruction-list compact">
+                  <li><span>01</span><div>Crea Ventas YTD para acumular desde enero hasta la fecha visible.</div></li>
+                  <li><span>02</span><div>Desplaza el contexto exactamente un año con SAMEPERIODLASTYEAR.</div></li>
+                  <li><span>03</span><div>Calcula la variación porcentual y muéstrala en una tarjeta KPI.</div></li>
+                </ol>
+                <div class="code-block">
+                  <div class="code-toolbar"><span>Medidas DAX</span><button class="copy-button" data-copy="code-9">Copiar</button></div>
+                  <pre id="code-9"><code>Ventas YTD =
+TOTALYTD([Ventas Netas], Calendario[Date])
+
+Ventas Año Anterior =
+CALCULATE(
+    [Ventas Netas],
+    SAMEPERIODLASTYEAR(Calendario[Date])
+)
+
+Variación YoY % =
+DIVIDE(
+    [Ventas Netas] - [Ventas Año Anterior],
+    [Ventas Año Anterior],
+    0
+)</code></pre>
+                </div>
+                <div class="result-row"><strong>Visualiza</strong><span>Usa AñoMes en el eje de un gráfico de líneas y agrega las tres medidas.</span></div>
+                <div class="challenge"><strong>Tu turno</strong><p>Crea <code>Ventas Mes Anterior</code> usando <code>DATEADD(Calendario[Date], -1, MONTH)</code>.</p></div>
+              </section>
+            </article>
+
+            <article class="lesson" id="leccion-3-3" data-lesson="u3l3" data-title="Series temporales">
+              <header class="lesson-header">
+                <div><span class="lesson-number">3.3</span><p class="eyebrow">Casos prácticos</p><h2>Convierte la serie en una explicación</h2></div>
+                <button class="complete-button" data-complete="u3l3"><span>○</span> Marcar completada</button>
+              </header>
+              <p class="lesson-intro">Una serie temporal sirve para detectar tendencia, estacionalidad y cambios. El objetivo no es dibujar una línea: es relacionar el movimiento con una meta o decisión.</p>
+              <div class="mini-chart" aria-label="Ejemplo de tendencia mensual">
+                <div class="chart-y"><span>Alta</span><span>Media</span><span>Baja</span></div>
+                <svg viewBox="0 0 600 180" role="img" aria-label="Línea ascendente con variaciones">
+                  <polyline points="10,148 60,138 110,145 160,115 210,125 260,95 310,102 360,74 410,82 460,46 510,60 590,20"></polyline>
+                  <line x1="0" y1="90" x2="600" y2="90"></line>
+                </svg>
+                <span class="chart-note">Meta mensual</span>
+              </div>
+              <section class="practice-box">
+                <div class="practice-title"><span>Caso práctico</span><h3>Venta real frente a meta</h3></div>
+                <ol class="instruction-list compact">
+                  <li><span>01</span><div>Crea la medida Meta Mensual desde la tabla de metas relacionada.</div></li>
+                  <li><span>02</span><div>Calcula Cumplimiento y Brecha para cada mes.</div></li>
+                  <li><span>03</span><div>Construye un gráfico combinado: columnas para venta y meta, línea para cumplimiento.</div></li>
+                  <li><span>04</span><div>Filtra 2025 e identifica los tres meses con mayor brecha.</div></li>
+                </ol>
+                <div class="code-block">
+                  <div class="code-toolbar"><span>Medidas DAX</span><button class="copy-button" data-copy="code-10">Copiar</button></div>
+                  <pre id="code-10"><code>Meta Mensual = SUM(Metas_mensuales[MetaVentas])
+
+Cumplimiento % =
+DIVIDE([Ventas Netas], [Meta Mensual], 0)
+
+Brecha a Meta =
+[Ventas Netas] - [Meta Mensual]</code></pre>
+                </div>
+                <div class="result-row"><strong>Entrega</strong><span>Escribe una conclusión de dos líneas: qué cambió y dónde actuarías primero.</span></div>
+                <div class="application-box inline"><span>Aplicación</span><p>Prioriza acciones comerciales en meses bajo meta y distingue un problema puntual de una tendencia sostenida.</p></div>
+              </section>
+            </article>
+
+            <div class="page-continue">
+              <div><small>El tiempo ya cuenta una historia</small><strong>Siguiente: optimización y casos</strong></div>
+              <button class="primary-button" data-go="unidad-4">Ir a unidad 4 <span>→</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page-panel="unidad-4">
+          <div class="unit-banner unit-four">
+            <div><p class="eyebrow">Unidad 4 · 3 lecciones</p><h1>Optimización y casos prácticos</h1><p>Escribe menos, calcula mejor y transforma medidas aisladas en una solución útil para el negocio.</p></div>
+            <div class="unit-glyph" aria-hidden="true">⚡</div>
+          </div>
+          <div class="content-wrap lessons">
+            <article class="lesson" id="leccion-4-1" data-lesson="u4l1" data-title="Optimización de consultas">
+              <header class="lesson-header">
+                <div><span class="lesson-number">4.1</span><p class="eyebrow">Grandes volúmenes de datos</p><h2>Haz que cada cálculo trabaje con intención</h2></div>
+                <button class="complete-button" data-complete="u4l1"><span>○</span> Marcar completada</button>
+              </header>
+              <p class="lesson-intro">El rendimiento mejora cuando el modelo reduce trabajo innecesario: usa medidas, filtra columnas concretas, evita iterar tablas grandes sin necesidad y reutiliza resultados con variables.</p>
+              <div class="before-after">
+                <div class="before"><span>Evita</span><code>FILTER(ALL(Ventas), ...)</code><p>Elimina y reconstruye demasiados filtros.</p></div>
+                <span class="swap-arrow">→</span>
+                <div class="after"><span>Prefiere</span><code>KEEPFILTERS(Ventas[Canal] = ...)</code><p>Opera solo sobre la columna necesaria.</p></div>
+              </div>
+              <section class="practice-box">
+                <div class="practice-title"><span>Laboratorio de rendimiento</span><h3>Reescribe una medida costosa</h3></div>
+                <ol class="instruction-list compact">
+                  <li><span>01</span><div>Crea las dos versiones y colócalas en una matriz con Mes y Región.</div></li>
+                  <li><span>02</span><div>Abre <strong>Ver → Analizador de rendimiento</strong> y pulsa Iniciar grabación.</div></li>
+                  <li><span>03</span><div>Actualiza la visual y compara la consulta DAX y su duración.</div></li>
+                  <li><span>04</span><div>Conserva la versión más clara y estable; la diferencia puede ser pequeña en este dataset.</div></li>
+                </ol>
+                <div class="code-pair">
+                  <div class="code-block warning-code">
+                    <div class="code-toolbar"><span>Versión amplia</span><button class="copy-button" data-copy="code-11a">Copiar</button></div>
+                    <pre id="code-11a"><code>Ventas Directas A =
+CALCULATE(
+    [Ventas Netas],
+    FILTER(
+        ALL(Ventas),
+        Ventas[Canal] = "Directo"
+    )
+)</code></pre>
+                  </div>
+                  <div class="code-block">
+                    <div class="code-toolbar"><span>Versión enfocada</span><button class="copy-button" data-copy="code-11b">Copiar</button></div>
+                    <pre id="code-11b"><code>Ventas Directas B =
+CALCULATE(
+    [Ventas Netas],
+    KEEPFILTERS(
+        Ventas[Canal] = "Directo"
+    )
+)</code></pre>
+                  </div>
+                </div>
+                <div class="result-row"><strong>Atención</strong><span>Las versiones no son idénticas si existen otros filtros sobre Ventas. Primero valida el resultado, después el tiempo.</span></div>
+                <div class="application-box inline"><span>Aplicación</span><p>Un informe ágil aumenta la adopción y reduce la espera cuando el modelo crece de miles a millones de filas.</p></div>
+              </section>
+            </article>
+
+            <article class="lesson" id="leccion-4-2" data-lesson="u4l2" data-title="Depuración y buenas prácticas">
+              <header class="lesson-header">
+                <div><span class="lesson-number">4.2</span><p class="eyebrow">Escritura mantenible</p><h2>Haz visible lo que ocurre dentro de la medida</h2></div>
+                <button class="complete-button" data-complete="u4l2"><span>○</span> Marcar completada</button>
+              </header>
+              <p class="lesson-intro">Depurar DAX consiste en aislar partes, mostrar resultados intermedios y comprobar el contexto. Una fórmula clara es más fácil de validar hoy y de modificar dentro de seis meses.</p>
+              <div class="practice-rules">
+                <div><span>01</span><p>Nombres que expliquen el resultado y su unidad.</p></div>
+                <div><span>02</span><p>Variables para separar etapas del cálculo.</p></div>
+                <div><span>03</span><p><code>DIVIDE</code> para controlar divisiones por cero.</p></div>
+                <div><span>04</span><p>Formato consistente e indentación legible.</p></div>
+              </div>
+              <section class="practice-box">
+                <div class="practice-title"><span>Práctica de depuración</span><h3>Investiga un indicador vacío</h3></div>
+                <ol class="instruction-list compact">
+                  <li><span>01</span><div>Crea la medida de diagnóstico y colócala en una tarjeta.</div></li>
+                  <li><span>02</span><div>Selecciona un único producto: debe mostrar su nombre.</div></li>
+                  <li><span>03</span><div>Selecciona dos productos: debe advertir que hay varios.</div></li>
+                  <li><span>04</span><div>Usa este patrón para entender filtros inesperados antes de corregir la medida final.</div></li>
+                </ol>
+                <div class="code-block">
+                  <div class="code-toolbar"><span>Medida de diagnóstico</span><button class="copy-button" data-copy="code-12">Copiar</button></div>
+                  <pre id="code-12"><code>Diagnóstico Producto =
+VAR CantidadProductos =
+    DISTINCTCOUNT(Productos[ProductoID])
+VAR ProductoVisible =
+    SELECTEDVALUE(Productos[Producto], "Varios productos")
+RETURN
+    "Productos: " &amp; CantidadProductos
+    &amp; " | Selección: " &amp; ProductoVisible</code></pre>
+                </div>
+                <div class="result-row"><strong>Hábito</strong><span>Antes de cambiar una fórmula, reproduce el problema con el menor número posible de campos y filtros.</span></div>
+                <div class="challenge"><strong>Tu turno</strong><p>Crea una tabla “_Medidas” para organizar todos los indicadores y agrega descripciones desde la Vista de modelo.</p></div>
+              </section>
+            </article>
+
+            <article class="lesson" id="leccion-4-3" data-lesson="u4l3" data-title="Caso de negocio integral">
+              <header class="lesson-header">
+                <div><span class="lesson-number">4.3</span><p class="eyebrow">Aplicación de DAX</p><h2>Construye un tablero para decidir</h2></div>
+                <button class="complete-button" data-complete="u4l3"><span>○</span> Marcar completada</button>
+              </header>
+              <p class="lesson-intro">El cierre integra ventas, margen, tiempo y metas. Tu tablero debe responder tres preguntas: ¿cómo vamos?, ¿por qué cambió? y ¿dónde debemos actuar?</p>
+              <div class="dashboard-wireframe" aria-label="Estructura sugerida del tablero final">
+                <div class="wire-kpi"><small>Ventas netas</small><strong>159.695</strong></div>
+                <div class="wire-kpi"><small>Margen</small><strong>20,2%</strong></div>
+                <div class="wire-kpi"><small>YoY</small><strong>+18,4%</strong></div>
+                <div class="wire-chart"><span>Tendencia vs. meta</span><i></i></div>
+                <div class="wire-bars"><span>Ventas por categoría</span><i></i><i></i><i></i></div>
+                <div class="wire-table"><span>Región · Venta · Margen · Brecha</span><i></i><i></i><i></i></div>
+              </div>
+              <section class="practice-box">
+                <div class="practice-title"><span>Proyecto final práctico</span><h3>Entrega una página ejecutiva</h3></div>
+                <ol class="instruction-list deliverable-list">
+                  <li><span>01</span><div><strong>Encabezado:</strong> agrega segmentadores de Año, Región y Categoría.</div></li>
+                  <li><span>02</span><div><strong>Indicadores:</strong> muestra Ventas Netas, Margen %, Variación YoY % y Cumplimiento %.</div></li>
+                  <li><span>03</span><div><strong>Tendencia:</strong> compara venta mensual contra meta y año anterior.</div></li>
+                  <li><span>04</span><div><strong>Diagnóstico:</strong> muestra ventas por categoría y una matriz por región.</div></li>
+                  <li><span>05</span><div><strong>Conclusión:</strong> agrega un cuadro de texto con dos hallazgos y una acción recomendada.</div></li>
+                </ol>
+                <div class="code-block">
+                  <div class="code-toolbar"><span>Semáforo opcional</span><button class="copy-button" data-copy="code-13">Copiar</button></div>
+                  <pre id="code-13"><code>Estado Meta =
+VAR Cumplimiento = [Cumplimiento %]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK(Cumplimiento), "Sin dato",
+        Cumplimiento &gt;= 1, "Cumple",
+        Cumplimiento &gt;= 0.85, "En riesgo",
+        "Crítico"
+    )</code></pre>
+                </div>
+                <div class="result-row"><strong>Criterio de éxito</strong><span>Cada visual debe ayudar a responder una pregunta; elimina cualquier elemento que solo decore.</span></div>
+                <div class="application-box inline"><span>Aplicación</span><p>Presenta el tablero como si tuvieras tres minutos ante la gerencia: conclusión primero, evidencia después.</p></div>
+              </section>
+            </article>
+
+            <div class="page-continue">
+              <div><small>Completaste las cuatro unidades</small><strong>Demuestra lo aprendido</strong></div>
+              <button class="primary-button" data-go="evaluacion">Ir a evaluación <span>→</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page-panel="evaluacion">
+          <div class="page-banner evaluation-banner">
+            <p class="eyebrow">Cierre del curso</p>
+            <h1>Evaluación final</h1>
+            <p>12 preguntas para comprobar que puedes elegir, interpretar y aplicar DAX. Necesitas 9 respuestas correctas para aprobar.</p>
+          </div>
+          <div class="content-wrap evaluation-wrap">
+            <div class="evaluation-status">
+              <div><small>Preguntas respondidas</small><strong><span id="answeredCount">0</span> / 12</strong></div>
+              <div><small>Nota mínima</small><strong>75%</strong></div>
+              <div><small>Intentos</small><strong id="attemptCount">0</strong></div>
+            </div>
+
+            <form id="quizForm" class="quiz-form">
+              <fieldset class="question" data-question="1">
+                <legend><span>01</span>¿Qué característica distingue principalmente a una medida?</legend>
+                <label><input type="radio" name="q1" value="a"> Se almacena una vez por cada fila.</label>
+                <label><input type="radio" name="q1" value="b"> Se recalcula según los filtros del informe.</label>
+                <label><input type="radio" name="q1" value="c"> Solo puede contener texto.</label>
+                <p class="feedback"></p>
+              </fieldset>
+              <fieldset class="question" data-question="2">
+                <legend><span>02</span>¿Cuándo conviene usar SUMX en lugar de SUM?</legend>
+                <label><input type="radio" name="q2" value="a"> Cuando se necesita evaluar una expresión por cada fila.</label>
+                <label><input type="radio" name="q2" value="b"> Cuando se desea cambiar el formato de una columna.</label>
+                <label><input type="radio" name="q2" value="c"> Cuando la tabla no tiene relaciones.</label>
+                <p class="feedback"></p>
+              </fieldset>
+              <fieldset class="question" data-question="3">
+                <legend><span>03</span>¿Qué beneficio aportan VAR y RETURN?</legend>
+                <label><input type="radio" name="q3" value="a"> Crean relaciones automáticamente.</label>
+                <label><input type="radio" name="q3" value="b"> Guardan resultados intermedios y mejoran la lectura.</label>
+                <label><input type="radio" name="q3" value="c"> Reemplazan la tabla Calendario.</label>
+                <p class="feedback"></p>
+              </fieldset>
+              <fieldset class="question" data-question="4">
+                <legend><span>04</span>Un segmentador de Región afecta a una medida mediante…</legend>
+                <label><input type="radio" name="q4" value="a"> El contexto de filtro.</label>
+                <label><input type="radio" name="q4" value="b"> El formato condicional.</label>
+                <label><input type="radio" name="q4" value="c"> El contexto de fila únicamente.</label>
+                <p class="feedback"></p>
+              </fieldset>
+              <fieldset class="question" data-question="5">
+                <legend><span>05</span>¿Cuál es la función central para modificar el contexto de filtro?</legend>
+                <label><input type="radio" name="q5" value="a"> FORMAT</label>
+                <label><input type="radio" name="q5" value="b"> CALCULATE</label>
+                <label><input type="radio" name="q5" value="c"> CONCATENATE</label>
+                <p class="feedback"></p>
+              </fieldset>
+              <fieldset class="question" data-question="6">
+                <legend><span>06</span>¿Qué hace ALL(Productos[Categoria])?</legend>
+                <label><input type="radio" name="q6" value="a"> Elimina únicamente el filtro de Categoría.</label>
+                <label><input type="radio" name="q6" value="b"> Borra la tabla Productos.</label>
+                <label><input type="radio" name="q6" value="c"> Selecciona solo una categoría.</label>
+                <p class="feedback"></p>
+              </fieldset>
+              <fieldset class="question" data-question="7">
+                <legend><span>07</span>¿Qué requisito debe cumplir una tabla de fechas?</legend>
+                <label><input type="radio" name="q7" value="a"> Contener solo los días con ventas.</label>
+                <label><input type="radio" name="q7" value="b"> Tener fechas continuas y únicas.</label>
+                <label><input type="radio" name="q7" value="c"> Estar desconectada del modelo.</label>
+                <p class="feedback"></p>
+              </fieldset>
+              <fieldset class="question" data-question="8">
+                <legend><span>08</span>¿Qué devuelve SAMEPERIODLASTYEAR?</legend>
+                <label><input type="radio" name="q8" value="a"> El mismo periodo desplazado un año atrás.</label>
+                <label><input type="radio" name="q8" value="b"> El total de todos los años.</label>
+                <label><input type="radio" name="q8" value="c"> Los próximos doce meses.</label>
+                <p class="feedback"></p>
+              </fieldset>
+              <fieldset class="question" data-question="9">
+                <legend><span>09</span>¿Qué pregunta responde una medida YTD?</legend>
+                <label><input type="radio" name="q9" value="a"> ¿Cuánto acumulamos desde el inicio del año?</label>
+                <label><input type="radio" name="q9" value="b"> ¿Cuál es el producto más barato?</label>
+                <label><input type="radio" name="q9" value="c"> ¿Cuántas tablas tiene el modelo?</label>
+                <p class="feedback"></p>
+              </fieldset>
+              <fieldset class="question" data-question="10">
+                <legend><span>10</span>¿Cuál es una buena práctica para mejorar rendimiento?</legend>
+                <label><input type="radio" name="q10" value="a"> Iterar siempre la tabla completa.</label>
+                <label><input type="radio" name="q10" value="b"> Filtrar solo las columnas necesarias.</label>
+                <label><input type="radio" name="q10" value="c"> Crear una columna para cada indicador.</label>
+                <p class="feedback"></p>
+              </fieldset>
+              <fieldset class="question" data-question="11">
+                <legend><span>11</span>¿Por qué DIVIDE es preferible al operador “/” en muchos indicadores?</legend>
+                <label><input type="radio" name="q11" value="a"> Permite controlar el resultado cuando el denominador es cero.</label>
+                <label><input type="radio" name="q11" value="b"> Convierte cualquier valor en fecha.</label>
+                <label><input type="radio" name="q11" value="c"> Elimina automáticamente los filtros.</label>
+                <p class="feedback"></p>
+              </fieldset>
+              <fieldset class="question" data-question="12">
+                <legend><span>12</span>¿Qué debe comunicar primero un tablero ejecutivo?</legend>
+                <label><input type="radio" name="q12" value="a"> Todas las fórmulas utilizadas.</label>
+                <label><input type="radio" name="q12" value="b"> La conclusión relevante para decidir.</label>
+                <label><input type="radio" name="q12" value="c"> La cantidad de filas del modelo.</label>
+                <p class="feedback"></p>
+              </fieldset>
+
+              <div class="quiz-actions">
+                <p id="quizHint">Responde las 12 preguntas para habilitar la corrección.</p>
+                <button type="submit" class="primary-button" id="submitQuiz" disabled>Corregir evaluación <span>→</span></button>
+              </div>
+            </form>
+
+            <section class="quiz-result" id="quizResult" hidden aria-live="polite">
+              <div class="score-ring"><strong id="scoreValue">0%</strong><span>resultado</span></div>
+              <div>
+                <p class="eyebrow" id="resultEyebrow">Resultado</p>
+                <h2 id="resultTitle">Evaluación completada</h2>
+                <p id="resultMessage"></p>
+                <div class="result-actions">
+                  <button class="primary-button" id="retryQuiz">Intentar nuevamente</button>
+                  <button class="secondary-button" data-go="inicio">Volver al inicio</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>Laboratorio DAX · Manual práctico para Power BI</span>
+        <span>Tu progreso se guarda en este navegador.</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <dialog class="search-dialog" id="searchDialog">
+    <form method="dialog" class="search-shell">
+      <div class="search-input-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" id="searchInput" placeholder="Busca CALCULATE, contexto, variables…" autocomplete="off">
+        <button value="cancel" aria-label="Cerrar búsqueda">Esc</button>
+      </div>
+      <div class="search-results" id="searchResults">
+        <p class="search-empty">Escribe al menos dos letras para buscar en las 13 lecciones.</p>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Fórmula copiada</div>
+</body>
+</html>

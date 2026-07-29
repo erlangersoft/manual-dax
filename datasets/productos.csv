@@ -1,0 +1,9 @@
+ProductoID,Producto,Categoria,PrecioUnitario,CostoUnitario
+P001,Power Mouse,Accesorios,28,16
+P002,Teclado Pro,Accesorios,52,31
+P003,Monitor Vision 24,Monitores,210,158
+P004,Monitor Vision 27,Monitores,315,236
+P005,Laptop Nova 14,Computacion,780,625
+P006,Laptop Nova 16,Computacion,980,792
+P007,Dock Connect,Accesorios,95,61
+P008,Webcam Meet,Colaboracion,68,42
